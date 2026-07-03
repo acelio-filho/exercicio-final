@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXERCÍCIO FINAL</title>
+
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+
+    <h1 id="titulo">Aprendendo DOM</h1>
+
+    <p id="texto">
+        Este texto será alterado.
+    </p>
+
+    <button id="btnTexto">
+        Alterar Texto
+    </button>
+
+    <hr>
+
+    <img
+        id="imagem"
+        src="https://placehold.co/orange/white/200x400?text=Hello+World"
+        alt="Imagem">
+
+    <br><br>
+
+    <button id="btnImagem">
+        Trocar Imagem
+    </button>
+
+    <hr>
+
+    <a
+        id="link"
+        href="https://google.com"
+        target="_blank">
+        Google
+    </a>
+
+    <br><br>
+
+    <button id="btnLink">
+        Alterar Link
+    </button>
+
+    <hr>
+
+    <input
+        type="text"
+        id="nome"
+        placeholder="Digite seu nome">
+
+    <button id="btnNome">
+        Mostrar Nome
+    </button>
+
+    <p id="resultado"></p>
+
+    <hr>
+
+    <input
+        type="email"
+        id="email"
+        placeholder="Digite seu e-mail">
+
+    <p id="mensagemEmail"></p>
+
+    <hr>
+
+    <button id="btnClasse">
+        Mostrar/Ocultar Mensagem
+    </button>
+
+    <p id="mensagem" class="escondido">
+        Esta mensagem aparece e desaparece.
+    </p>
+
+    <hr>
+
+    <button id="btnCriar">
+        Criar Parágrafo
+    </button>
+
+    <button id="btnRemover">
+        Remover Último Parágrafo
+    </button>
+
+    <div id="container"></div>
+
+    <hr>
+
+    <form id="formulario">
+
+        <input
+            type="text"
+            placeholder="Digite alguma coisa">
+
+        <button>
+            Enviar
+        </button>
+
+    </form>
+
+    <hr>
+
+    <input
+        id="teclado"
+        placeholder="Pressione uma tecla">
+
+
+
+        <hr>
+
+    <h2>Consumindo APIs com JavaScript</h2>
+    <pre></pre>
+
+    <hr>
+
+    <h3>Exemplo de JSON</h3>
+
+    <button id="btnJson">
+        Mostrar Exemplo de JSON
+    </button>
+
+    <pre id="jsonExemplo"></pre>
+
+    <hr>
+
+    <h3>Consumindo uma API com Fetch</h3>
+
+    <button id="btnFetch">
+        Buscar Usuários (Fetch)
+    </button>
+
+    <hr>
+
+    <h3>Consumindo uma API com Async/Await</h3>
+
+    <button id="btnAsync">
+        Buscar Usuários (Async/Await)
+    </button>
+
+    <hr>
+
+    <h3>Tratamento de Erros</h3>
+
+    <button id="btnErro">
+        Simular Erro
+    </button>
+
+    <p id="mensagemErro"></p>
+
+    <hr>
+
+    <h3>Resultado</h3>
+
+    <table border="1" cellpadding="8">
+
+        <thead>
+
+            <tr>
+
+                <th>ID</th>
+                <th>Nome</th>
+                <th>E-mail</th>
+                <th>Cidade</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="listaUsuarios">
+
+        </tbody>
+
+    </table>
+
+    <hr>
+
+    <!-- <script type="module" src="static/js/main.js"></script> -->
+    <script>
+//         1. Crie um objeto JavaScript com:  
+// o id  
+// o nome  
+// o email 
+const usuario = {
+    id: 1,
+    nome: "Ana Silva",
+    email: "ana.silva@email.com"
+};
+
+  
+
+// Converta esse objeto para JSON usando JSON.stringify().  
+// Exiba o resultado no <pre id="jsonExemplo">.
+const usuarioJSON = JSON.stringify(usuario);
+
+// Exibindo o resultado no console (será uma string)
+console.log("Resultado do JSON.stringify():");
+console.log(usuarioJSON); 
+// Saída: '{"id":1,"nome":"Ana Silva","email":"ana.silva@email.com"}'
+
+console.log("\n-----------------------------------------\n");
+
+// 3. Convertendo o JSON novamente para objeto usando JSON.parse()
+const usuarioObjeto = JSON.parse(usuarioJSON);
+
+// Exibindo o resultado no console (será o objeto JavaScript restaurado)
+console.log("Resultado do JSON.parse():");
+console.log(usuarioObjeto);
+// Saída: { id: 1, nome: 'Ana Silva', email: 'ana.silva@email.com' }
+
+// Provando que voltou a ser um objeto acessando uma propriedade:
+console.log(`Nome acessado do objeto: ${usuarioObjeto.nome}`);
+
+// 2. Pegue o objeto criado e exiba no console apenas:  
+// o nome  
+// o email  
+// Crie um array de objetos 3 usuários e exiba no console usando 
+// console.table().  
+// 3. Use fetch() para buscar os usuários da API. Converta a resposta para JSON 
+// usando. then(). Mostre os dados no console usando console.log ().  
+// 4. Ao clicar no botão Buscar Usuários Fetch, exiba:  
+// • id  
+// • nome  
+// • email  
+// • cidade  
+// na tabela <tbody id="listaUsuarios">. 
+// 5. Refaça o exercício anterior utilizando async/await. Ao clicar no botão Buscar 
+// Usuários Async/Await”, carregue os dados na tabela.  
+// 6. Crie dois botões diferentes: Um usando Fetch com .then() Outro usando 
+// Async/Await. Ambos devem retornar o mesmo resultado na tela.  
+// 7. Altere a URL da API para uma inválida e observe o erro. Use try/catch para 
+// capturar o erro e exibir no HTML: “Erro ao buscar usuários” Mostre também o erro 
+// no console.  
+// 8. Ao clicar em qualquer botão de busca: Limpe a tabela antes de carregar novos 
+// dados. Limpe mensagens de erro anteriores  
+    </script>
+
+</body>
+</html>
